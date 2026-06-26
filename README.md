@@ -113,3 +113,16 @@ Asystent odpowiadający **wyłącznie na podstawie bazy wiedzy** (grounding), z 
 ## 🔒 Bezpieczeństwo
 
 Pliki JSON zawierają wyłącznie strukturę workflowów i referencje do poświadczeń — **żadnych kluczy API, tokenów ani sekretów**. Dane osobowe (adresy e-mail) zastąpiono placeholderami.
+
+---
+
+## New: AI Automation Suite (2026-06)
+
+Six additional importable workflows in `workflows/`, built with the n8n Workflow SDK and tested live. Credentials are referenced by name only; emails and Data Table IDs are placeholders.
+
+- **`01-multi-agent-research.json` — Multi-Agent Research & Report Writer:** Planner → Researcher → Synthesizer → Critic → Reviser agents turn a topic into an emailed report. Multi-agent orchestration, structured outputs, self-critique loop.
+- **`02-support-ai-rag-hitl.json` — Customer Support AI Agent (RAG + HITL):** triage → RAG over a policy KB (in-memory vector store) → grounded draft → LLM-as-judge; auto-send or route to human approval.
+- **`03-ai-invoice-processing.json` — AI Document / Invoice Processing:** PDF upload → text extraction (OCR fallback) → structured field extraction → validation/anomaly checks → auto-file to a Data Table or human approval.
+- **`04-content-repurposing.json` — Content Repurposing Machine:** long-form input → Extract Core → fan-out into X thread, LinkedIn, Instagram, YouTube and newsletter copy, emailed as one pack.
+- **`05-inbox-triage-autodraft.json` — Smart Inbox Triage & Auto-Draft:** new email → AI classification (category/priority/needs-reply) → drafts a Gmail reply in-thread for review. Never auto-sends.
+- **`06-daily-ai-news-digest.json` — Daily AI & Tech News Digest:** scheduled Hacker News fetch → AI curator picks the top 5 with a one-line "why it matters" → formatted HTML email. Scheduling, API ingestion, structured curation.
